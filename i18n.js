@@ -266,6 +266,20 @@ Object.assign(zh, {
   'Reported training fraction. The example token count above is illustrative.': '约 2% 为论文报告的训练比例. 上方示意 token 的数量不代表实测比例.'
 });
 
+Object.assign(zh, {
+  'Page contents': '页面目录',
+  'On this page': '页面导览',
+  'Contents': '目录',
+  'Section navigation': '章节导航',
+  'Motivation': '研究动机',
+  'Training loop': '训练循环',
+  'Method components': '方法组件',
+  'Citation': '引用',
+  'Back to top': '回到顶部',
+  'Open page contents': '展开页面目录',
+  'Close page contents': '收起页面目录'
+});
+
 const normalize = text => text.trim().replace(/\s+/g, ' ');
 function translate(text) {
   const key = normalize(text);
