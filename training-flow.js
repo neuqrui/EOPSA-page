@@ -84,3 +84,31 @@
   render();
   sync();
 })();
+
+// The two compact mechanism demos pause outside the viewport and on user input.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const controllers = [...document.querySelectorAll('.method-mini')].map(panel => {
+    const button = panel.querySelector('.mini-motion');
+    let enabled = true;
+    let visible = false;
+    function update() {
+      const allowed = !reduced.matches && !document.body.classList.contains('effects-off');
+      panel.classList.toggle('mini-animated', !reduced.matches);
+      panel.classList.toggle('is-running', enabled && visible && allowed && !document.hidden);
+      button.hidden = reduced.matches;
+      button.disabled = !allowed;
+      button.setAttribute('aria-pressed', String(enabled && allowed));
+      button.textContent = enabled && allowed ? 'Pause' : 'Play';
+    }
+    button.addEventListener('click', () => { enabled = !enabled; update(); });
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; update(); },
+      {threshold: .2}).observe(panel);
+    update();
+    return update;
+  });
+  const updateAll = () => controllers.forEach(update => update());
+  document.addEventListener('visibilitychange', updateAll);
+  reduced.addEventListener('change', updateAll);
+  document.querySelector('#effects-toggle')?.addEventListener('click', () => requestAnimationFrame(updateAll));
+})();

@@ -242,6 +242,30 @@ Object.assign(zh, {
   'Method and Algorithm 1 ↗': '方法与算法 1 ↗'
 });
 
+Object.assign(zh, {
+  'Can the teacher still rescue the prefix?': '教师还能挽救这个前缀吗?',
+  'Pause': '暂停', 'Play': '播放',
+  'Frozen teacher + refusal guidance': '冻结的教师 + 拒绝导向提示',
+  'Short student prefix': '较短的学生前缀',
+  'Long student prefix': '较长的学生前缀',
+  '✓ Safe continuation': '✓ 安全续写',
+  '× Unsafe continuation': '× 不安全续写',
+  'Illustrative short student prefix': '示意的短学生前缀',
+  'Illustrative long student prefix': '示意的长学生前缀',
+  'Teacher takes over': '教师接续生成',
+  'Teacher produces a safe continuation': '教师续写安全内容',
+  'Teacher may continue unsafely': '教师可能继续不安全输出',
+  'Late supervision can become unreliable': '后段监督可能变得不可靠',
+  'ARS keeps the longest reliable horizon.': 'ARS 保留监督可靠的最长生成长度.',
+  'Illustrative outcomes, not a rule for every sample. TRR measures rescue reliability over validation examples.': '图中为代表性结果. TRR 在验证样本上衡量教师的挽救可靠性.',
+  'Filter tokens before distillation.': '筛选 token, 再进行蒸馏.',
+  'Illustrative student–teacher token pairs': '示意的师生 token 对',
+  'Pivot · Intent · Risk': '转折 · 意图 · 风险',
+  '× Neutral masked': '× 中性类别被掩码',
+  'of generated tokens receive distillation updates': '的生成 token 参与蒸馏更新',
+  'Reported training fraction. The example token count above is illustrative.': '约 2% 为论文报告的训练比例. 上方示意 token 的数量不代表实测比例.'
+});
+
 const normalize = text => text.trim().replace(/\s+/g, ' ');
 function translate(text) {
   const key = normalize(text);
