@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 350" width="760" height="700" role="img" aria-labelledby="title">
+<title id="title">Mean KL share by category</title>
+<rect width="380" height="350" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<text x="19" y="33" text-anchor="start" font-size="18" fill="#202d49" font-weight="700">Mean KL share by category</text>
+<circle cx="25" cy="60" r="5.5" fill="#8652ca" stroke="white" stroke-width="1.5"/>
+<text x="36" y="65" text-anchor="start" font-size="14" fill="#43516d" font-weight="500">Safety-related</text>
+<circle cx="192" cy="60" r="5.5" fill="#8ba5c7" stroke="white" stroke-width="1.5"/>
+<text x="203" y="65" text-anchor="start" font-size="14" fill="#43516d" font-weight="500">Safety-neutral</text>
+<text x="19" y="105" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Pivot</text>
+<rect x="105" y="92" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="92" width="51.33" height="16" rx="5" fill="#8652ca"/>
+<path d="M148.617 100L164.043 100" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M148.617 96L148.617 104" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M164.043 96L164.043 104" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="105" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">11.8%</text>
+<text x="19" y="140" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Intent</text>
+<rect x="105" y="127" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="127" width="44.37" height="16" rx="5" fill="#8652ca"/>
+<path d="M144.396 135L154.344 135" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M144.396 131L144.396 139" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M154.344 131L154.344 139" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="140" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">10.2%</text>
+<text x="19" y="175" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Risk</text>
+<rect x="105" y="162" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="162" width="40.89" height="16" rx="5" fill="#8652ca"/>
+<path d="M140.068 170L151.712 170" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M140.068 166L140.068 174" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M151.712 166L151.712 174" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="175" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">9.4%</text>
+<text x="19" y="223" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Function</text>
+<rect x="105" y="210" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="210" width="84.825" height="16" rx="5" fill="#8ba5c7"/>
+<path d="M182.933 218L196.717 218" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M182.933 214L182.933 222" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M196.717 214L196.717 222" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="223" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">19.5%</text>
+<text x="19" y="258" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Consistent</text>
+<rect x="105" y="245" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="245" width="37.845" height="16" rx="5" fill="#8ba5c7"/>
+<path d="M139.42 253L146.27 253" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M139.42 249L139.42 257" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M146.27 249L146.27 257" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="258" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">8.7%</text>
+<text x="19" y="293" text-anchor="start" font-size="14" fill="#202d49" font-weight="600">Other</text>
+<rect x="105" y="280" width="196" height="16" rx="5" fill="#f1f4f9"/>
+<rect x="105" y="280" width="175.305" height="16" rx="5" fill="#8ba5c7"/>
+<path d="M271.283 288L289.327 288" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M271.283 284L271.283 292" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<path d="M289.327 284L289.327 292" stroke="#202d49" stroke-width="1.4" stroke-dasharray="none"/>
+<text x="360" y="293" text-anchor="end" font-size="15" fill="#202d49" font-weight="700">40.3%</text>
+<path d="M19 194L360 194" stroke="#e1e7f2" stroke-width="1" stroke-dasharray="none"/>
+<text x="190" y="331" text-anchor="middle" font-size="14" fill="#43516d" font-weight="600">Tokens accounting for 80% of KL</text>
+</g>
+</svg>

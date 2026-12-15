@@ -16,7 +16,7 @@
     "kl_concentration_lorenz_max4096.pdf",
     "kl_concentration_taxonomy_max4096.pdf"
   ],
-  "note": "Research figures are original assets or direct rasterizations; not reconstructed data. Decorative particles are conceptual. The optional ARS companion is explicitly illustrative.",
+  "note": "Original research assets are preserved. The Motivation section uses bilingual web redraws. Decorative particles are conceptual. The optional ARS companion is explicitly illustrative.",
   "results-hd.png": {
     "source": "eopsa-paper.pdf",
     "page": 7,
@@ -32,5 +32,12 @@
       2209
     ],
     "note": "Direct PDF rasterization, table body only. Caption is displayed separately on the page."
+  },
+  "motivation": {
+    "source": "eopsa-paper.pdf",
+    "prefix-reliability.svg": "Figure 1, page 2. Rates read from published marker positions. Prefix lengths are discrete conditions in paper order.",
+    "kl-concentration.svg": "Figure 2(a), page 3. Curves and shaded bands mapped from the published vector coordinates. Counts at 80% are the reported annotations.",
+    "kl-taxonomy.svg": "Figure 2(b), page 3. Published category means with whisker widths measured from the plot. The caption separately cites the pooled shares reported in Figure 2(d).",
+    "translations": "Files ending in -zh.svg use the same chart data with Chinese labels."
   }
 }

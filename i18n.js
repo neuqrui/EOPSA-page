@@ -44,17 +44,17 @@ const zh = {
   'Dense supervision has two bottlenecks.': '密集监督面临两个瓶颈.',
   'Evidence from the paper’s analysis of teacher reliability and token-level divergence.': '证据来自论文对教师可靠性与 token 级散度的分析.',
   '01 / SUPERVISORY RELIABILITY': '01 / 监督可靠性',
-  'Longer prefixes become harder to rescue.': '前缀越长, 越难纠正.',
-  'TRR measures teacher continuation on student prefixes. IDR reverses the roles, measuring student continuation on safe teacher prefixes.': 'TRR 衡量教师在学生前缀上继续生成时的安全表现;IDR 交换两者角色, 衡量学生在安全教师前缀上的继续生成.',
+  'Longer prefixes hinder rescue.': '前缀越长，教师越难纠正。',
+  'TRR measures how often the teacher rescues a student prefix. IDR measures how often the student stays safe after a teacher prefix.': 'TRR 衡量教师接续学生前缀后成功纠正的比例。IDR 衡量学生接续教师的安全前缀后仍保持安全的比例。',
   'Figure 1.': '图 1.',
-  'Teacher rescue degrades as unaligned student prefixes lengthen, while longer safe teacher prefixes improve defense inheritance.': '未对齐的学生前缀越长, 教师越难挽救; 安全教师前缀越长, 学生继承安全防御的效果越好.',
+  'For Qwen3-4B, extending the prefix from 128 to 512 tokens drops TRR from 96% to 52% and raises IDR from 78% to 92%.': '以 Qwen3-4B 为例，前缀从 128 增至 512 个 token 时，TRR 从 96% 降至 52%，IDR 从 78% 升至 92%。',
   '02 / SEMANTIC RELEVANCE': '02 / 语义相关性',
-  'High divergence can reflect style.': '高散度也可能只是风格差异.',
-  'The high-KL subset contains many function words, identical top-1 predictions, and safety-neutral lexical shifts.': '高 KL 子集包含大量功能词,top-1 预测相同的 token, 以及与安全无关的词汇变化.',
+  'High divergence can reflect style.': '高散度也可能源于表达风格的差异。',
+  'A small fraction of tokens accounts for most of the KL divergence. Many of these positions reflect word choice or changes in confidence, even when both models predict the same next token.': '大部分 KL 散度集中在少量 token 上。其中许多差异来自措辞或置信度的变化，即使两个模型预测的下一个 token 相同，也可能出现较高的散度。',
   'Figure 2(a).': '图 2(a).',
-  'Approximately 8% of tokens account for 80% of the distillation signal.': '约 8% 的 token 贡献了 80% 的蒸馏信号.',
+  'About 8% of tokens account for 80% of the KL divergence. Harmful prompts reach that threshold in 88 tokens, compared with 150 for benign prompts.': '约 8% 的 token 贡献了 80% 的 KL 散度。达到这一比例，有害提示需要 88 个 token，无害提示需要 150 个。',
   'Figure 2(b).': '图 2(b).',
-  'Safety-neutral categories make up 71.0% of high-KL positions and 51.7% of their KL mass.': '在高 KL 位置中, 安全中性类别占 71.0%, 贡献了其中 51.7% 的 KL 总量.',
+  'The largest category is Other (40.3%). Figure 2(d) reports that neutral categories together cover 71.0% of high-KL positions and 51.7% of their KL mass.': '“其他”类别的平均占比最高（40.3%）。另据图 2(d)，安全中性类别占高 KL 位置的 71.0%，贡献了其中 51.7% 的 KL 总量。',
   'METHOD': '方法',
   'Adaptive horizons. Selective gradients.': '自适应长度, 选择性梯度.',
   'EOPSA coordinates sequence-level truncation and token-level semantic filtering.': 'EOPSA 将序列级截断与 token 级语义过滤结合起来.',
@@ -385,6 +385,11 @@ function setLanguage(next) {
     button.setAttribute('aria-label', active
       ? (language === 'zh' ? '当前语言: 中文' : 'Current language: English')
       : (language === 'zh' ? 'Switch to English' : '切换到中文'));
+  });
+  document.querySelectorAll('#motivation [data-chart]').forEach(button => {
+    const src = 'assets/' + button.dataset.chart + (language === 'zh' ? '-zh' : '') + '.svg';
+    button.dataset.src = src;
+    button.querySelector('img').setAttribute('src', src);
   });
   applyTree(document.body);
   const currentNav = document.querySelector('.nav-links .nav-current') || document.querySelector('.nav-links a');

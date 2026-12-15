@@ -16,6 +16,8 @@ This is a static HTML/CSS/JavaScript site with no build step. GitHub Pages serve
 ## Contents
 
 - `index.html`, `style.css`, `app.js`: site content, styles, and interactions.
+- `wordmark.js`: particle lettering with a static reduced-motion state and a text fallback.
+- `assets/prefix-reliability.svg`, `assets/kl-concentration.svg`, `assets/kl-taxonomy.svg` and their `-zh.svg` versions redraw Figures 1, 2(a) and 2(b) for the web. See `assets/provenance.json` for data sources.
 - `assets/`: original paper figures, official mascot, local paper PDF, and source provenance.
 - `assets/results-hd.png`: 600 dpi crop of Table 1 from page 7 of the paper, 3334 × 2209 pixels.
 
