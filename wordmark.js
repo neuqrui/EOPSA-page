@@ -5,13 +5,17 @@
   if (!ctx || !window.Path2D) return;
 
   const width = 548, height = 150;
-  const letters = [
-    [24, '#2753c8', '#199ee4', 'M0 0H76V21H24V39H68V60H24V79H76V100H0Z'],
-    [111, '#4a48cf', '#a549cd', 'M53 -2A53 52 0 1 0 53 102A53 52 0 1 0 53 -2M53 21A28 29 0 1 0 53 79A28 29 0 1 0 53 21'],
-    [230, '#9835aa', '#ef5479', 'M0 100V0H43C96 0 96 70 43 70H24V100ZM24 21V49H41C64 49 64 21 41 21Z'],
-    [322, '#df4854', '#f49c26', 'M81 17L67 33C56 23 45 19 35 20C23 21 20 32 34 36L57 42C99 53 89 102 43 102Q15 102 -2 82L13 66Q28 82 46 81C63 81 65 68 49 64L26 58C-12 48 -6 -2 38 -2Q65 -2 81 17Z'],
-    [415, '#099f8a', '#3279c7', 'M0 100L40 0H68L108 100H82L75 81H32L25 100ZM39 61H68L54 23Z']
+  const letters = document.querySelectorAll('#letters path');
+  const spectrum = [
+    [6, 185, 236], [6, 115, 247], [68, 82, 246], [134, 59, 234],
+    [198, 55, 206], [242, 58, 133], [255, 96, 69], [255, 163, 23]
   ];
+  function colorAt(t) {
+    const n = Math.max(0, Math.min(.999, t)) * (spectrum.length - 1);
+    const i = Math.floor(n);
+    const rgb = spectrum[i].map((c, k) => Math.round(c + (spectrum[i + 1][k] - c) * (n - i)));
+    return 'rgb(' + rgb.join(',') + ')';
+  }
 
   // Stable sampling prevents the texture from changing on resize.
   let seed = 47;
@@ -20,21 +24,18 @@
     return seed / 4294967296;
   }
   const particles = [];
-  for (const [left, start, end, outline] of letters) {
-    const path = new Path2D(outline);
+  for (const glyph of letters) {
+    const left = glyph.transform.baseVal.getItem(0).matrix.e;
+    const path = new Path2D(glyph.getAttribute('d'));
     for (let row = 0; row < 32; row++) {
       for (let col = 0; col < 30; col++) {
         const u = (col + (row % 2) / 2) * 3.85 + random() - .5;
         const v = row * 3.34 - 2 + random() - .5;
         if (!ctx.isPointInPath(path, u, v, 'evenodd')) continue;
-        const t = Math.min(1, Math.max(0, (v * .7 + u * .3) / 100 + (random() - .5) * .35));
-        const rgb = [1, 3, 5].map(i => Math.round(
-          (1 - t) * parseInt(start.slice(i, i + 2), 16) + t * parseInt(end.slice(i, i + 2), 16)
-        ));
         const x = left + u, y = 25 + v;
-        const color = 'rgb(' + rgb.join(',') + ')';
-        particles.push({ x, y, color, r: 1.28 + random() * .62, alpha: .82 + random() * .18 });
-        if (random() < .18) {
+        const color = colorAt((x - 24 + .55 * (v - 50)) / 500 + (random() - .5) * .115);
+        particles.push({ x, y, color, r: 1.34 + random() * .63, alpha: .86 + random() * .14 });
+        if (random() < .25) {
           particles.push({
             x: x + (random() - .5) * 45, y: y + (random() - .5) * 46, color,
             r: .45 + random() * .9, alpha: .22 + .48 * random()
@@ -46,7 +47,7 @@
 
   for (const p of particles) {
     p.delay = .24 * p.x / width + .2 * random();
-    p.dx = (random() - .4) * 100;
+    p.dx = (random() - .5) * 128;
     p.dy = (random() - .5) * 84;
     p.shiftX = p.shiftY = 0;
   }
@@ -89,6 +90,7 @@
       ctx.arc(x, y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
+    canvas.parentElement.classList.add('ready');
     if (moving) schedule();
   }
 
@@ -108,6 +110,12 @@
     pointer = { x: (e.clientX - box.left) * width / box.width, y: (e.clientY - box.top) * height / box.height };
     schedule();
   });
+  canvas.addEventListener('click', () => {
+    if (!enabled()) return;
+    startTime = performance.now();
+    pointer = null;
+    schedule();
+  });
   canvas.addEventListener('pointerleave', () => { pointer = null; schedule(); });
   function reset() {
     startTime = pointer = null;
@@ -116,7 +124,43 @@
   }
   document.querySelector('#effects-toggle').addEventListener('click', reset);
   motion.addEventListener('change', reset);
-  addEventListener('resize', resize);
+
+  // Draw the side ribbons only on resize. Keep the centre clear of the paper title.
+  const streams = document.querySelector('.streams');
+  const ink = streams.getContext('2d');
+  function drawStreams() {
+    const width = streams.clientWidth, height = streams.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    streams.width = Math.round(width * scale);
+    streams.height = Math.round(height * scale);
+    ink.setTransform(scale, 0, 0, scale, 0, 0);
+    const span = Math.max(width * .16, (width - canvas.clientWidth * .89) / 2);
+    const amplitude = Math.min(1, span / 220);
+    seed = 81;
+    for (const side of [0, 1]) {
+      for (let i = 0; i < span; i += 6) {
+        const t = i / span;
+        const taper = 1 - t;
+        const centre = .5 + (side ? 1 : -1) * (.21 * Math.sin(5.5 * t + .7) + .045) * taper;
+        for (let j = 0; j < 34; j++) {
+          const v = j / 33 - .5;
+          const x = i + v * 12 * Math.sin(t * 7);
+          const y = centre + (.52 * Math.cos(t * 7 + .15) * v + .11 * Math.sin(v * 5 + t * 6)) * taper * amplitude;
+          ink.fillStyle = colorAt(side ? .98 - t * .37 + v * .17 : .03 + t * .42 + v * .19);
+          ink.globalAlpha = (.42 + .24 * Math.cos(v * 5)) * taper ** .82 * Math.sqrt(amplitude);
+          ink.beginPath();
+          ink.arc(side ? width - x : x, y * height, (.85 + random() * .9) * (.65 + taper * .5), 0, Math.PI * 2);
+          ink.fill();
+          if (random() > .14) continue;
+          ink.globalAlpha *= .62;
+          ink.beginPath();
+          ink.arc(side ? width - x : x, height * (y + (random() - .5) * .68), .6 + random() * 1.6, 0, Math.PI * 2);
+          ink.fill();
+        }
+      }
+    }
+  }
+  addEventListener('resize', () => { resize(); drawStreams(); });
   resize();
-  canvas.parentElement.classList.add('ready');
+  drawStreams();
 })();

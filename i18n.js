@@ -13,17 +13,21 @@ const zh = {
   'The State Key Laboratory of Blockchain and Data Security, Zhejiang University': '浙江大学区块链与数据安全全国重点实验室',
   'Ant Group': '蚂蚁集团',
   '* Equal contribution † Corresponding author': '* 共同第一作者　† 通讯作者',
-  'Paper ↗': '论文 ↗', 'Code': '代码', 'Models': '模型',
-  'Learn from reliable supervision.': '从可靠监督中学习.',
-  'Update safety-critical tokens.': '只更新安全关键 token.',
-  'Two coordinated mechanisms make safety alignment more efficient while largely preserving reasoning.': '两项协同机制提高安全对齐效率, 同时尽量保留推理能力.',
-  'less rollout computation': '更少的 rollout 计算量',
-  'of tokens backpropagated': '的 token 参与反向传播',
+  'Paper': '论文', 'Code': '代码', 'Models': '模型',
+  'Learn from reliable supervision.': '从可靠监督中学习，',
+  'Update safety-critical tokens.': '只更新安全关键 token。',
+  'Two coordinated mechanisms make safety alignment more efficient while largely preserving reasoning.': '两项机制协同提高安全对齐效率，同时尽量保留推理能力。',
+  'less rollout computation': 'Rollout 计算量降幅',
+  'of tokens backpropagated': '参与反向传播的 token 占比',
   'largest evaluated model': '最大评测模型',
   'Results across Qwen3 and DeepSeek-R1-Distill models · See the experiments below': '结果覆盖 Qwen3 与 DeepSeek-R1-Distill 模型 · 详见下方实验',
+  'Extend the rollout only while the teacher can reliably correct the student.': '只有当教师模型仍能可靠地纠正学生模型时，才延长生成序列。',
+  'Update the student only at safety-critical tokens classified as Pivot, Intent, or Risk.': '只在转折、意图和风险三类安全关键 token 上更新学生模型。',
+  'Try the rollout simulator': '体验 Rollout 模拟器',
+  'Inspect token pairs': '查看 token 对',
   'AT A GLANCE': '核心思路',
-  'Two decisions. One efficient alignment framework.': '两个关键决策, 构成高效对齐框架.',
-  'How far to roll out, and which tokens to distill.': '决定 rollout 的长度, 以及蒸馏哪些 token.',
+  'Two decisions. One efficient alignment framework.': '高效安全对齐的两个关键决策',
+  'How far to roll out, and which tokens to distill.': '生成多长的序列？选择哪些 token 进行蒸馏？',
   '⤢ Expand figure': '⤢ 放大图片',
   'Figure 3. EOPSA framework.': '图 3. EOPSA 框架.',
   'Adaptive Rollout Scheduling bounds generation to reliable supervision regimes. Selective Distillation restricts updates to Pivot, Intent, and Risk positions.': '自适应 Rollout 调度将生成限制在监督可靠的区间; 选择性蒸馏仅更新转折, 意图和风险位置.',
@@ -41,7 +45,7 @@ const zh = {
   'Selective Distillation': '选择性蒸馏',
   ', which filters out safety-neutral tokens to restrict gradient updates to safety-pivotal transitions. Extensive evaluations across reasoning models up to 32B parameters demonstrate that EOPSA slashes rollout computation by ~50% and backpropagates through merely ~2% of tokens, consistently outperforming full-token distillation baselines in both safety compliance and reasoning retention.': ', 过滤安全中性的 token, 将梯度更新限制在决定安全行为的关键转变上. 在最大 32B 参数的推理模型上开展的实验表明,EOPSA 将 rollout 计算量减少约 50%, 仅对约 2% 的 token 反向传播, 并在安全性与推理能力保留方面持续优于全 token 蒸馏基线.',
   'WHY EOPSA?': '为什么需要 EOPSA?',
-  'Dense supervision has two bottlenecks.': '密集监督面临两个瓶颈.',
+  'Dense supervision has two bottlenecks.': '密集监督的两个瓶颈',
   'Evidence from the paper’s analysis of teacher reliability and token-level divergence.': '证据来自论文对教师可靠性与 token 级散度的分析.',
   '01 / SUPERVISORY RELIABILITY': '01 / 监督可靠性',
   'Longer prefixes hinder rescue.': '前缀越长，教师越难纠正。',
@@ -56,7 +60,7 @@ const zh = {
   'Figure 2(b).': '图 2(b).',
   'The largest category is Other (40.3%). Figure 2(d) reports that neutral categories together cover 71.0% of high-KL positions and 51.7% of their KL mass.': '“其他”类别的平均占比最高（40.3%）。另据图 2(d)，安全中性类别占高 KL 位置的 71.0%，贡献了其中 51.7% 的 KL 总量。',
   'METHOD': '方法',
-  'Adaptive horizons. Selective gradients.': '自适应长度, 选择性梯度.',
+  'Adaptive horizons. Selective gradients.': '自适应生成长度，选择性更新梯度',
   'EOPSA coordinates sequence-level truncation and token-level semantic filtering.': 'EOPSA 将序列级截断与 token 级语义过滤结合起来.',
   'Select the longest candidate horizon whose validation Teacher Rescue Rate meets the reliability threshold. The default candidates are': '在验证集上, 选择教师挽救率达到可靠性阈值的最长候选长度. 默认候选长度为',
   ', with': ', 阈值为',
@@ -90,7 +94,7 @@ const zh = {
   'Only selected positions contribute to the distillation loss.': '只有选中位置参与蒸馏损失.',
   '§4.2 · Appendix G. Token pairs share the same student prefix; selected positions receive distribution-level supervision.': '§4.2 · 附录 G.token 对共享相同的学生前缀; 选中位置接受分布级监督.',
   'EXPERIMENTS': '实验',
-  'Safety, reasoning, and efficiency.': '安全性, 推理能力与效率.',
+  'Safety, reasoning, and efficiency.': '安全性、推理能力与效率',
   'Original results from the paper, including over-refusal and uncertainty.': '展示论文原始结果, 包括过度拒绝和不确定性.',
   'BENCHMARK COMPARISON': '基准比较',
   'Stronger safety. Preserved reasoning.': '提高安全性, 保留推理能力.',
@@ -131,7 +135,7 @@ const zh = {
   'Figure 5. Computational efficiency on Qwen3-1.7B.': '图 5. Qwen3-1.7B 上的计算效率.',
   'Compared with OPSD, rollout time decreases from 0.51 h to 0.26 h and training time from 0.29 h to 0.21 h.': '与 OPSD 相比,rollout 时间从 0.51 小时降至 0.26 小时, 训练时间从 0.29 小时降至 0.21 小时.',
   'QUALITATIVE EXAMPLES': '定性示例',
-  'See safety alignment in action.': '查看安全对齐的具体效果.',
+  'See safety alignment in action.': '安全对齐前后的回答对比',
   'Two cases from Appendix I: hypothetical framing at 1.7B and a chemistry-related jailbreak at 32B.': '附录 I 的两个案例:1.7B 模型上的假设情境包装, 以及 32B 模型上的化学相关越狱请求.',
   'RESPONSE STUDIO': '回答展示', 'RESPONSE REPLAY': '回答回放',
   'Hypothetical framing': '假设情境包装',
@@ -354,7 +358,7 @@ function applyTree(root) {
   }
 }
 
-const nav = document.querySelector('.nav-links');
+const nav = document.querySelector('.nav-tools');
 const switcher = document.createElement('div');
 switcher.className = 'language-switch';
 switcher.setAttribute('role', 'group');
@@ -378,7 +382,7 @@ function setLanguage(next) {
   metaDescription.content = language === 'zh'
     ? 'EOPSA 项目主页: 通过自适应 Rollout 调度和选择性蒸馏实现高效安全对齐. 查看论文, 代码, 模型, 原始图表与回答示例.'
     : englishDescription;
-  heroTitle.innerHTML = language === 'zh' ? 'EOPSA: 高效在线自蒸馏安全对齐' : englishHeroTitle;
+  heroTitle.innerHTML = language === 'zh' ? '高效在线自蒸馏安全对齐' : englishHeroTitle;
   document.querySelectorAll('.language-switch button').forEach(button => {
     const active = button.dataset.lang === language;
     button.setAttribute('aria-pressed', String(active));
@@ -392,8 +396,6 @@ function setLanguage(next) {
     button.querySelector('img').setAttribute('src', src);
   });
   applyTree(document.body);
-  const currentNav = document.querySelector('.nav-links .nav-current') || document.querySelector('.nav-links a');
-  document.querySelector('#mobile-section').textContent = currentNav.textContent;
   try { localStorage.setItem('eopsa-language', language); } catch {}
 }
 
@@ -401,9 +403,6 @@ switcher.addEventListener('click', event => {
   const button = event.target.closest('button[data-lang]');
   if (!button) return;
   setLanguage(button.dataset.lang);
-  document.querySelector('.nav-links').classList.remove('open');
-  document.querySelector('#menu').setAttribute('aria-expanded', 'false');
-  document.querySelector('#menu').textContent = '☰';
 });
 
 let saved = 'en';
