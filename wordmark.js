@@ -2,7 +2,10 @@
 (() => {
   const canvas = document.querySelector('.particle-wordmark canvas');
   const ctx = canvas.getContext('2d');
-  if (!ctx || !window.Path2D) return;
+  if (!ctx || !window.Path2D) {
+    canvas.parentElement.querySelector('svg').setAttribute('visibility', 'visible');
+    return;
+  }
 
   const width = 548, height = 150;
   const letters = document.querySelectorAll('#letters path');
@@ -54,19 +57,31 @@
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const enabled = () => !motion.matches && !document.body.classList.contains('effects-off');
-  let pointer, frame, last, startTime = enabled() ? performance.now() : null;
+  let pointer, frame, last, startTime;
+  let entering = enabled();
 
   function paint(now) {
     frame = null;
     const dt = Math.min(50, now - (last || now - 16));
     last = now;
-    const elapsed = startTime === null ? 2 : (now - startTime) / 1000;
+    // Start from the first paint, even when scripts or the main thread were slow.
+    if (entering && startTime === undefined) startTime = now + 100;
+    const elapsed = startTime == null ? 2 : (now - startTime) / 1000;
+    if (entering && elapsed <= 0) {
+      schedule();
+      return;
+    }
+    if (elapsed >= 1.5) entering = false;
+    const fade = entering ? Math.min(1, elapsed / .32) : 1;
     const scatter = 1 - Math.exp(-dt / 50);
     const settle = 1 - Math.exp(-dt / 110);
     let moving = false;
     ctx.clearRect(0, 0, width, height);
     for (const p of particles) {
-      const spread = Math.min(1, Math.max(0, 1 - (elapsed - p.delay) / .85)) ** 3;
+      const age = elapsed - p.delay;
+      const spread = entering
+        ? (1 + Math.cos(Math.PI * Math.max(0, Math.min(1, age / .95)))) / 2
+        : Math.min(1, Math.max(0, 1 - age / .85)) ** 3;
       const dx = pointer ? p.x - pointer.x : 0;
       const dy = pointer ? p.y - pointer.y : 0;
       const distance = pointer ? Math.hypot(dx, dy) : 0;
@@ -82,16 +97,16 @@
         p.shiftX = tx;
         p.shiftY = ty;
       }
-      const x = p.x + p.shiftX + p.dx * spread;
-      const y = p.y + p.shiftY + p.dy * spread;
+      const x = p.x + p.shiftX + p.dx * spread * (entering ? 1.65 : 1);
+      const y = p.y + p.shiftY + p.dy * spread * (entering ? 1.6 : 1);
       ctx.fillStyle = p.color;
-      ctx.globalAlpha = p.alpha * (1 - .64 * spread);
+      ctx.globalAlpha = fade * p.alpha * (1 - .64 * spread);
       ctx.beginPath();
       ctx.arc(x, y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    canvas.parentElement.classList.add('ready');
     if (moving) schedule();
+    else entering = false;
   }
 
   function schedule() {
@@ -112,12 +127,14 @@
   });
   canvas.addEventListener('click', () => {
     if (!enabled()) return;
+    entering = false;
     startTime = performance.now();
     pointer = null;
     schedule();
   });
   canvas.addEventListener('pointerleave', () => { pointer = null; schedule(); });
   function reset() {
+    entering = false;
     startTime = pointer = null;
     for (const p of particles) p.shiftX = p.shiftY = 0;
     schedule();
